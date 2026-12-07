@@ -754,6 +754,15 @@ export const register = (
       body.elapsedMilliseconds = Math.floor(body.elapsedSeconds * 1000);
     }
 
+    // YTM can keep appending to the same media stream (e.g. a seamless
+    // repeat-one loop), so currentTime may run past the track's length.
+    // Wrap it so clients get the position inside the current play-through.
+    const durationMs = (body.songDuration ?? 0) * 1000;
+    if (durationMs > 0 && body.elapsedMilliseconds > durationMs + 1000) {
+      body.elapsedMilliseconds %= durationMs;
+      body.elapsedSeconds = Math.floor(body.elapsedMilliseconds / 1000);
+    }
+
     ctx.status(200);
     return ctx.json(body satisfies ResponseSongInfo);
   };
