@@ -1,6 +1,6 @@
 <div align="center">
 
-# :pear: Pear Desktop
+# :pear: Pear Desktop (aarp version)
 
 [![GitHub release](https://img.shields.io/github/release/pear-devs/pear-desktop.svg?style=for-the-badge)](https://github.com/pear-devs/pear-desktop/releases/)
 [![GitHub license](https://img.shields.io/github/license/pear-devs/pear-desktop.svg?style=for-the-badge)](https://github.com/pear-devs/pear-desktop/blob/master/license)
@@ -11,6 +11,27 @@
 [![Known Vulnerabilities](https://snyk.io/test/github/pear-devs/pear-desktop/badge.svg)](https://snyk.io/test/github/pear-devs/pear-desktop)
 
 </div>
+
+> [!NOTE]
+> **This is my personal build of Pear Desktop, with all my opened PRs.**
+>
+> It follows [pear-devs/pear-desktop](https://github.com/pear-devs/pear-desktop) and adds the changes from my pull requests that aren't merged yet. The status badges update automatically.
+>
+> | PR | Change | Status |
+> | --- | --- | --- |
+> | [#4880](https://github.com/pear-devs/pear-desktop/pull/4880) | Better LRCLib result selection and per-song lyrics language | ![status](https://img.shields.io/github/pulls/detail/state/pear-devs/pear-desktop/4880?label=) |
+> | [#4859](https://github.com/pear-devs/pear-desktop/pull/4859) | Karaoke Mode | ![status](https://img.shields.io/github/pulls/detail/state/pear-devs/pear-desktop/4859?label=) |
+> | [#4702](https://github.com/pear-devs/pear-desktop/pull/4702) | Synced lyrics with word sync | ![status](https://img.shields.io/github/pulls/detail/state/pear-devs/pear-desktop/4702?label=) |
+> | [#4591](https://github.com/pear-devs/pear-desktop/pull/4591) | API server: `elapsedMilliseconds` value for precision | ![status](https://img.shields.io/github/pulls/detail/state/pear-devs/pear-desktop/4591?label=) |
+> | [#4580](https://github.com/pear-devs/pear-desktop/pull/4580) | Config option to make romaji bigger (and big lyrics layout) | ![status](https://img.shields.io/github/pulls/detail/state/pear-devs/pear-desktop/4580?label=) |
+> | [#4544](https://github.com/pear-devs/pear-desktop/pull/4544) | Language detector: tinyld → Google Language Detector | ![status](https://img.shields.io/github/pulls/detail/state/pear-devs/pear-desktop/4544?label=) |
+> | [#4528](https://github.com/pear-devs/pear-desktop/pull/4528) | Korean romanization | ![status](https://img.shields.io/github/pulls/detail/state/pear-devs/pear-desktop/4528?label=) |
+> | [#4374](https://github.com/pear-devs/pear-desktop/pull/4374) | Synced lyrics: correct milliseconds parse | ![status](https://img.shields.io/github/pulls/detail/state/pear-devs/pear-desktop/4374?label=) |
+> | [#3288](https://github.com/pear-devs/pear-desktop/pull/3288) | Tuna OBS: `alternativeTitle` and tags | ![status](https://img.shields.io/github/pulls/detail/state/pear-devs/pear-desktop/3288?label=) |
+> | [#3277](https://github.com/pear-devs/pear-desktop/pull/3277) | Fix cut "j" and glow in lyrics | ![status](https://img.shields.io/github/pulls/detail/state/pear-devs/pear-desktop/3277?label=) |
+> | [#3254](https://github.com/pear-devs/pear-desktop/pull/3254) | Prioritize synced lyrics and improved artist value for lyrics on videos | ![status](https://img.shields.io/github/pulls/detail/state/pear-devs/pear-desktop/3254?label=) |
+>
+> [All my PRs](https://github.com/pear-devs/pear-desktop/pulls?q=author%3AAARP41298)
 
 <!--![Screenshot](web/screenshot.png "Screenshot")-->
 
