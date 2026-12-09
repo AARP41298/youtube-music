@@ -126,11 +126,16 @@ const tryParse = <T>(parse: () => T[]) => {
  * whether all of its lyric fields agree with each other.
  */
 const parseTimedLines = (item: LRCLIBItem) => {
+  // Timed lyrics with no text at all are missing (so plain lyrics are used);
+  // blank lines among real ones are kept as instrumental breaks
+  const withText = <T extends { text: string }>(lines: T[] | undefined) =>
+    lines?.some((l) => l.text.trim()) ? lines : undefined;
+
   const fileLines = item.lyricsfile
-    ? tryParse(() => LyricsFile.parse(item.lyricsfile!).lines)
+    ? withText(tryParse(() => LyricsFile.parse(item.lyricsfile!).lines))
     : undefined;
   const lrcLines = item.syncedLyrics
-    ? tryParse(() => LRC.parse(item.syncedLyrics).lines)
+    ? withText(tryParse(() => LRC.parse(item.syncedLyrics).lines))
     : undefined;
 
   const fileText = fileLines?.map((l) => l.text).join('\n') ?? '';
@@ -348,7 +353,14 @@ export class LRCLib implements LyricProvider {
       fresh.forEach((item) => seen.add(item.id));
       candidates.push(...this.toCandidates(fresh, songInfo));
 
-      // Stop once a result passes every check, not just any result
+      // Stop once a result passes every check, not just any result. Without a
+      // preferred language, a romanized match from the album search doesn't
+      // stop the track-only one, which may find the lyrics in the song's own
+      // script (and so let the user pick between them).
+      const isGoodLanguage = (c: Candidate) =>
+        preferred
+          ? c.language === preferred
+          : c.language !== 'romanized' || !params.album_name;
       if (
         candidates.some(
           (c) =>
@@ -356,7 +368,7 @@ export class LRCLib implements LyricProvider {
             c.consistent &&
             c.titleMatches &&
             !c.versionMismatch &&
-            (!preferred || c.language === preferred),
+            isGoodLanguage(c),
         )
       ) {
         break;
